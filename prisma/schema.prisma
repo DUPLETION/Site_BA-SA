@@ -52,19 +52,15 @@ model Module {
   @@index([courseId, order])
 }
 
-enum LessonType {
-  lecture
-  test
-  exercise
-}
-
+// SQLite does not support native enums. Allowed values are validated in app code:
+// "lecture" | "test" | "exercise".
 model Lesson {
-  id          String     @id @default(cuid())
+  id          String   @id @default(cuid())
   moduleId    String
   title       String
   // Markdown/MDX content for lectures; for tests/exercises can hold intro/description.
-  content     String     @default("")
-  type        LessonType @default(lecture)
+  content     String   @default("")
+  type        String   @default("lecture")
   order       Int        @default(0)
   // JSON string: quiz questions for type=test, or exercise config for type=exercise.
   // Kept as String for SQLite simplicity; parsed/validated in app code with Zod.

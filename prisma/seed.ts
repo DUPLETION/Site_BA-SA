@@ -1,7 +1,12 @@
-import { LessonType, PrismaClient } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
 
 const prisma = new PrismaClient();
+
+// SQLite has no native enums, so allowed lesson types are validated here.
+const lessonTypeSchema = z.enum(["lecture", "test", "exercise"]);
+type LessonType = z.infer<typeof lessonTypeSchema>;
 
 type LessonSeed = {
   title: string;
@@ -452,7 +457,7 @@ const modules: ModuleSeed[] = [
     lessons: [
       {
         title: "Кто такие BA и SA",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 10,
         content: `# Кто такие BA и SA
@@ -482,7 +487,7 @@ const modules: ModuleSeed[] = [
       },
       {
         title: "Жизненный цикл разработки ПО",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 2,
         durationMin: 12,
         content: `# Жизненный цикл разработки ПО
@@ -510,7 +515,7 @@ const modules: ModuleSeed[] = [
       },
       {
         title: "Проверка: роли BA и SA",
-        type: LessonType.test,
+        type: "test",
         order: 3,
         durationMin: 5,
         content:
@@ -526,7 +531,7 @@ const modules: ModuleSeed[] = [
     lessons: [
       {
         title: "Виды требований и их качество",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 12,
         content: `# Виды требований и их качество
@@ -555,7 +560,7 @@ const modules: ModuleSeed[] = [
       },
       {
         title: "User Stories и критерии приёмки",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 2,
         durationMin: 12,
         content: `# User Stories и критерии приёмки
@@ -582,7 +587,7 @@ Must / Should / Could / Won't — помогает договориться о �
       },
       {
         title: "Тренажер документа: User Story",
-        type: LessonType.exercise,
+        type: "exercise",
         order: 3,
         durationMin: 15,
         content: `## Задание
@@ -605,7 +610,7 @@ Must / Should / Could / Won't — помогает договориться о �
       },
       {
         title: "Проверка: требования",
-        type: LessonType.test,
+        type: "test",
         order: 4,
         durationMin: 5,
         content: "Проверьте знание типов требований, INVEST и критериев приёмки.",
@@ -620,7 +625,7 @@ Must / Should / Could / Won't — помогает договориться о �
     lessons: [
       {
         title: "BPMN: моделирование процессов",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 12,
         content: `# BPMN: моделирование процессов
@@ -645,7 +650,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "UML: диаграммы для анализа",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 2,
         durationMin: 12,
         content: `# UML: диаграммы для анализа
@@ -666,7 +671,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Тренажер документа: Use Case",
-        type: LessonType.exercise,
+        type: "exercise",
         order: 3,
         durationMin: 15,
         content: `## Задание
@@ -689,7 +694,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Проверка: моделирование",
-        type: LessonType.test,
+        type: "test",
         order: 4,
         durationMin: 5,
         content: "Закрепите элементы BPMN и UML-диаграмм.",
@@ -704,7 +709,7 @@ BPMN помогает увидеть процесс глазами всех уч
     lessons: [
       {
         title: "REST и JSON Schema",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 14,
         content: `# REST и JSON Schema
@@ -730,7 +735,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Тренажер документа: REST endpoint",
-        type: LessonType.exercise,
+        type: "exercise",
         order: 2,
         durationMin: 20,
         content: `## Задание
@@ -753,7 +758,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Проверка: API",
-        type: LessonType.test,
+        type: "test",
         order: 3,
         durationMin: 5,
         content: "Проверьте знание HTTP-методов, статус-кодов и JSON Schema.",
@@ -768,7 +773,7 @@ BPMN помогает увидеть процесс глазами всех уч
     lessons: [
       {
         title: "ER-моделирование и нормализация",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 14,
         content: `# ER-моделирование и нормализация
@@ -791,7 +796,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Тренажер SQL: JOIN и агрегация",
-        type: LessonType.exercise,
+        type: "exercise",
         order: 2,
         durationMin: 15,
         content: `## Задание
@@ -803,7 +808,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Проверка: базы данных",
-        type: LessonType.test,
+        type: "test",
         order: 3,
         durationMin: 5,
         content: "Закрепите связи, нормальные формы и типы JOIN.",
@@ -818,7 +823,7 @@ BPMN помогает увидеть процесс глазами всех уч
     lessons: [
       {
         title: "SRS и документация требований",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 1,
         durationMin: 12,
         content: `# SRS и документация требований
@@ -844,7 +849,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Коммуникация со стейкхолдерами",
-        type: LessonType.lecture,
+        type: "lecture",
         order: 2,
         durationMin: 12,
         content: `# Коммуникация со стейкхолдерами
@@ -866,7 +871,7 @@ BPMN помогает увидеть процесс глазами всех уч
       },
       {
         title: "Проверка: документация",
-        type: LessonType.test,
+        type: "test",
         order: 3,
         durationMin: 5,
         content: "Проверьте структуру SRS, историю изменений и инструменты коммуникации.",
@@ -888,7 +893,7 @@ async function upsertLesson(moduleId: string, lesson: LessonSeed) {
   const data = {
     moduleId,
     title: lesson.title,
-    type: lesson.type,
+    type: lessonTypeSchema.parse(lesson.type),
     order: lesson.order,
     durationMin: lesson.durationMin ?? null,
     content: lesson.content,
