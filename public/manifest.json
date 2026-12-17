@@ -1,0 +1,43 @@
+{
+  "name": "BA/SA LMS",
+  "short_name": "BA/SA LMS",
+  "description": "Обучение бизнес-анализу и системному анализу: лекции, тесты, тренажеры.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "ru",
+  "orientation": "portrait-primary",
+  "id": "/dashboard",
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Обучение",
+      "short_name": "Обучение",
+      "description": "Продолжить курс BA/SA",
+      "url": "/dashboard",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Мой прогресс",
+      "short_name": "Прогресс",
+      "description": "Результаты тестов и тренажеров",
+      "url": "/progress",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

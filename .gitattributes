@@ -1,0 +1,9 @@
+# Keep LF line endings everywhere so Termux shell scripts work after clone.
+* text=auto eol=lf
+
+# Binary assets must never be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.wasm binary
