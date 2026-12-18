@@ -361,6 +361,7 @@ SQL (Structured Query Language) — декларативный язык для �
 
 **32. Чем WHERE отличается от HAVING?**
 WHERE фильтрует отдельные строки **до** группировки и не может использовать агрегатные функции (COUNT, SUM, AVG). HAVING фильтрует уже сгруппированные строки **после** GROUP BY и может использовать агрегаты. Порядок выполнения: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. Пример: «найти города, где сумма оплаченных заказов больше 100 000»: статус фильтруем в WHERE до группировки, сумму — в HAVING после группировки:
+
     SELECT c.city, SUM(o.amount) AS total_amount
     FROM customers c
     JOIN orders o ON o.customer_id = c.id
@@ -392,6 +393,7 @@ FOREIGN KEY (внешний ключ) — столбец или набор ст�
 
 **38. Для чего нужен GROUP BY?**
 GROUP BY группирует строки с одинаковыми значениями указанных столбцов в одну строку и позволяет применять к каждой группе агрегатные функции: COUNT, SUM, AVG, MIN, MAX. Используется для отчётов и аналитики: «количество заказов по статусам», «сумма продаж по городам», «средний чек по месяцам». В стандартном SQL все неагрегированные столбцы в SELECT должны быть перечислены в GROUP BY; фильтрация строк до группировки — WHERE, фильтрация групп после — HAVING. Пример:
+
     SELECT c.city, COUNT(o.id) AS orders_count, SUM(o.amount) AS total
     FROM customers c
     JOIN orders o ON o.customer_id = c.id
@@ -403,30 +405,39 @@ GROUP BY группирует строки с одинаковыми значе�
 
 **40. Напишите запрос на выборку пользователей за последний месяц.**
 Зависит от СУБД; важно уточнить, что значит «последний месяц» — скользящее окно или календарный месяц. Варианты:
+
 PostgreSQL:
+
     SELECT id, email, created_at
     FROM users
     WHERE created_at >= NOW() - INTERVAL '1 month'
       AND created_at < NOW()
     ORDER BY created_at DESC;
+
 MySQL:
+
     SELECT id, email, created_at
     FROM users
     WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH)
       AND created_at < NOW()
     ORDER BY created_at DESC;
+
 SQLite:
+
     SELECT id, email, created_at
     FROM users
     WHERE created_at >= datetime('now', '-1 month')
       AND created_at <= datetime('now')
     ORDER BY created_at DESC;
+
 SQL Server:
+
     SELECT id, email, created_at
     FROM users
     WHERE created_at >= DATEADD(month, -1, GETDATE())
       AND created_at < GETDATE()
     ORDER BY created_at DESC;
+
 Уточнения на собеседовании: полуоткрытый интервал [начало, конец) не теряет записи; для календарного месяца в PostgreSQL — date_trunc('month', CURRENT_DATE) - INTERVAL '1 month' и < date_trunc('month', CURRENT_DATE); индекс по created_at ускорит запрос.
 
 ### API и интеграции
