@@ -67,18 +67,23 @@ const withPWA = withPWAInit({
       },
     },
     {
-      // App pages: online first, cached copy when offline.
+      // Progress and dashboard must always reflect the latest SQLite state.
+      // Never fall back to a cached copy: stale progress is worse than offline.
       urlPattern: ({ url, request }) =>
         request.method === "GET" &&
-        (url.pathname === "/" ||
-          url.pathname === "/dashboard" ||
-          url.pathname === "/progress" ||
-          url.pathname.startsWith("/lessons/") ||
+        (url.pathname === "/dashboard" || url.pathname === "/progress"),
+      handler: "NetworkOnly",
+    },
+    {
+      // Lessons: online first, cached copy when offline.
+      urlPattern: ({ url, request }) =>
+        request.method === "GET" &&
+        (url.pathname.startsWith("/lessons/") ||
           url.pathname.startsWith("/login") ||
           url.pathname.startsWith("/register")),
       handler: "NetworkFirst",
       options: {
-        cacheName: "bas-lms-pages",
+        cacheName: "bas-lms-pages-v2",
         networkTimeoutSeconds: 5,
         expiration: { maxEntries: 48, maxAgeSeconds: DAY },
         cacheableResponse: { statuses: [0, 200] },
