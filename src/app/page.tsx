@@ -68,7 +68,7 @@ export default function HomePage() {
         </div>
 
         <footer className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500">
-          6 модулей · 20 уроков · PWA с офлайн-доступом · прогресс в SQLite.
+          8 модулей · 26 уроков · PWA с офлайн-доступом · прогресс в SQLite.
         </footer>
       </div>
     </main>

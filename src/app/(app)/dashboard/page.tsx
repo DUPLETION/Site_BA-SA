@@ -9,6 +9,10 @@ export const metadata = {
   title: "Обучение",
 };
 
+// Progress is read from SQLite per request; without this Next prerenders the
+// page at build time and keeps showing the stale 0% snapshot.
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   const user = await getCurrentUser();
 
