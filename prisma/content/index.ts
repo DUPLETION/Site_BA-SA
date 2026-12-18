@@ -6,6 +6,10 @@ import { module05Content } from "./module-05";
 import { module06Content } from "./module-06";
 import { module07Content } from "./module-07";
 import { module08Content } from "./module-08";
+import { module09Content } from "./module-09";
+import { module10Content } from "./module-10";
+import { module11Content } from "./module-11";
+import { module12Content } from "./module-12";
 
 // Full lecture theory keyed by lesson title.
 export const lectureContent: Record<string, string> = {
@@ -17,4 +21,8 @@ export const lectureContent: Record<string, string> = {
   ...module06Content,
   ...module07Content,
   ...module08Content,
+  ...module09Content,
+  ...module10Content,
+  ...module11Content,
+  ...module12Content,
 };
