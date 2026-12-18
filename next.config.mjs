@@ -73,6 +73,7 @@ const withPWA = withPWAInit({
         request.method === "GET" &&
         (url.pathname === "/dashboard" || url.pathname === "/progress"),
       handler: "NetworkOnly",
+      options: {},
     },
     {
       // Lessons: online first, cached copy when offline.
