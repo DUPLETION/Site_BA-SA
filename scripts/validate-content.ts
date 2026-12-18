@@ -9,7 +9,7 @@ import { parseArtifactText } from "../src/lib/artifact-parse";
 async function main() {
   const root = resolve(process.cwd());
   const seedPath = resolve(root, "prisma/seed.ts");
-  const genPath = resolve(root, "scripts/__seed-data.gen.ts");
+  const genPath = resolve(root, "prisma/__seed-data.gen.ts");
 
   let source = readFileSync(seedPath, "utf8");
   source = source.replace('import { PrismaClient } from "@prisma/client";\n', "");

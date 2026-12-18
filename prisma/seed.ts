@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { lectureContent } from "./content";
 
 const prisma = new PrismaClient();
 
@@ -1106,6 +1107,15 @@ BPMN помогает увидеть процесс глазами всех уч
     ],
   },
 ];
+
+// Expanded lecture theory lives in prisma/content/*.ts. Titles must match
+// lesson titles above; the loop overrides the short inline lecture drafts.
+for (const module of modules) {
+  for (const lesson of module.lessons) {
+    const expanded = lectureContent[lesson.title];
+    if (expanded) lesson.content = expanded;
+  }
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Idempotent seeding                                                         */
