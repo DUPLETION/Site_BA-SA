@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { SESSION_COOKIE, isSingleUserMode } from "@/lib/auth";
+import { SESSION_COOKIE, isSecureCookie, isSingleUserMode } from "@/lib/auth";
 
 const registerSchema = z.object({
   name: z.string().trim().min(1).max(80).optional(),
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     value: user.id,
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecureCookie(),
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });

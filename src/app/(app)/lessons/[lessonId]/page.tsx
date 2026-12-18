@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { parseExercisePayload, parseQuizPayload } from "@/lib/lesson-content";
 import { MarkdownContent } from "@/components/lesson/markdown-content";
 import { LessonCompleteButton } from "@/components/lesson/lesson-complete-button";
+import { CompleteOnNavigateLink } from "@/components/lesson/complete-on-navigate-link";
 import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { SqlTrainer } from "@/components/trainers/sql-trainer";
 import { ArtifactTrainer } from "@/components/trainers/artifact-trainer";
@@ -168,19 +169,23 @@ export default async function LessonPage({
               <span />
             )}
             {next ? (
-              <Link
+              <CompleteOnNavigateLink
+                lessonId={lesson.id}
+                markComplete={lesson.type === "lecture" && !progress?.completed}
                 href={`/lessons/${next.id}`}
                 className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 Следующий урок →
-              </Link>
+              </CompleteOnNavigateLink>
             ) : (
-              <Link
+              <CompleteOnNavigateLink
+                lessonId={lesson.id}
+                markComplete={lesson.type === "lecture" && !progress?.completed}
                 href="/progress"
                 className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 К моему прогрессу
-              </Link>
+              </CompleteOnNavigateLink>
             )}
           </div>
         </article>

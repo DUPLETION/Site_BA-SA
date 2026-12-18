@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SESSION_COOKIE, isSingleUserMode } from "@/lib/auth";
+import { SESSION_COOKIE, isSecureCookie, isSingleUserMode } from "@/lib/auth";
 
 export async function POST(request: Request) {
   // In single-user mode there is no real session; just go to dashboard.
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     value: "",
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecureCookie(),
     path: "/",
     maxAge: 0,
   });

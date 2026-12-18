@@ -28,14 +28,18 @@ export async function getCurrentUser() {
 }
 
 export async function getOrCreateDefaultUser() {
+  // Several phones can hit the server at the same time. The fast path avoids
+  // hashing on every request; the upsert closes the race if the user is missing.
   const existing = await prisma.user.findUnique({
     where: { email: DEFAULT_USER_EMAIL },
   });
   if (existing) return existing;
 
   const passwordHash = await bcrypt.hash("student123", 10);
-  return prisma.user.create({
-    data: {
+  return prisma.user.upsert({
+    where: { email: DEFAULT_USER_EMAIL },
+    update: {},
+    create: {
       email: DEFAULT_USER_EMAIL,
       name: "Студент",
       passwordHash,
@@ -50,4 +54,12 @@ export async function verifyPassword(password: string, passwordHash: string | nu
 
 export function isSingleUserMode() {
   return process.env.SINGLE_USER_MODE !== "false";
+}
+
+/**
+ * We serve over plain HTTP on the Tailscale interface. Browsers reject
+ * `Secure` cookies on http://, so opt in explicitly only when HTTPS is used.
+ */
+export function isSecureCookie() {
+  return process.env.COOKIE_SECURE === "true";
 }
